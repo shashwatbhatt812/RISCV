@@ -10,7 +10,7 @@ module data_memory (
 	output   wire	[31:0]	o_RD  
 	);
 
-reg [31:0] mem [255:0] ; //1KB word-addressable RAM
+	reg [31:0] mem [255:0] ; //8192Kb RAM
 integer i ;
 
 always @(posedge i_CLK or posedge i_Reset) 
