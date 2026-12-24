@@ -1,6 +1,6 @@
 `timescale 1ns / 1ps
 
-//-----Clock Generation
+// CLK Gen
 initial begin
     CLK_tb = 1'b1;
 
