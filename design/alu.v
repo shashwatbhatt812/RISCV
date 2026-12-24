@@ -11,24 +11,24 @@ reg [31:0] ALUResult ;
 always @(*) 
 	begin
 		case (i_ALUControl)
-		3'b000: //--ADD
+		3'b000: //ADD
 			begin
 				ALUResult = i_SrcA + i_SrcB ;
 			end
-		3'b001: //--SUB
+		3'b001: //SUB
 			begin
 				ALUResult = i_SrcA - i_SrcB ;
 			end
-		3'b101: //--SLT
+		3'b101: //SLT
 			begin
 				ALUResult = i_SrcA - i_SrcB ;
 				ALUResult = { {31{1'b0}} , ALUResult[31] } ;
 			end
-		3'b011: //--OR
+		3'b011: //OR
 			begin
 				ALUResult =  i_SrcA | i_SrcB ;
 			end
-		3'b010: //--AND
+		3'b010: //AND
 			begin
 				ALUResult = i_SrcA & i_SrcB ;
 			end
