@@ -39,7 +39,6 @@ alu_decoder cu2_alu_decoder (
 	.o_ALUControl (o_ALUControl)
 	);
 
-//bne instruction enhancement
 assign BeqBne = (!i_funct3[0])? 
 	( i_Zero & Branch) : //funct3(beq)=000 
 	(~i_Zero & Branch) ; //funct3(bne)=001
