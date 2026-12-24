@@ -2,19 +2,19 @@ module main_decoder (
 	input    wire	[6:0]	i_op		,
 	output   reg			o_Branch	,
 	output   reg			o_Jump	 	,
-	output   reg			o_ImmJump   , //jalr instruction enhancement
-	output   reg	[1:0]	o_ResultSrc , //Values are defined in Figure 7.17
+	output   reg			o_ImmJump   , 
+	output   reg	[1:0]	o_ResultSrc , 
 	output   reg			o_MemWrite	,
 	output   reg			o_ALUSrc	,
-	output   reg	[1:0]	o_ImmSrc	, //Values are defined in Table 7.5
+	output   reg	[1:0]	o_ImmSrc	, 
 	output   reg			o_RegWrite  ,
-	output   reg	[1:0]	o_ALUOp       //Values are defined in Table 7.3
+	output   reg	[1:0]	o_ALUOp       
 	);
 
 always @(*) 
 	begin
 		case (i_op)
-		//-- R-instructions
+		//R-instructions
 		7'b0110011: //add,sub,and,or
 			begin
 				o_Branch	= 1'b0  ;
@@ -28,7 +28,7 @@ always @(*)
 				o_ALUOp		= 2'b10 ;
 			end
 
-		//-- I-instructions
+		//I-instructions
 		7'b0010011: //addi,andi,ori
 			begin
 				o_Branch	= 1'b0  ;
@@ -66,7 +66,7 @@ always @(*)
 				o_ALUOp		= 2'b10 ;
 			end
 
-		//-- B-instructions
+		//B-instructions
 		7'b1100011: //beq,bne
 			begin
 				o_Branch	= 1'b1  ;
@@ -80,7 +80,7 @@ always @(*)
 				o_ALUOp		= 2'b01 ;
 			end
 
-		//-- J-instructions
+		//J-instructions
 		7'b1101111: //jal
 			begin
 				o_Branch	= 1'b0  ;
@@ -94,7 +94,7 @@ always @(*)
 				o_ALUOp		= 2'b00 ;
 			end
 
-		//-- S-instructions
+		//S-instructions
 		7'b0100011: //sw
 			begin
 				o_Branch	= 1'b0  ;
@@ -108,7 +108,7 @@ always @(*)
 				o_ALUOp		= 2'b00 ;			
 			end
 
-		//-- Default Case
+		//Default Case
 		default: 
 			begin
 				o_Branch	= 1'b0  ;
