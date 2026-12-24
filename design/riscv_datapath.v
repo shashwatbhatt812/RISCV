@@ -34,7 +34,7 @@ regfile du1_regfile (
 	.i_A2	 (i_Instr[24:20]) ,
 	.i_A3	 (i_Instr[11:7])  ,
 	.i_WE3	 (i_RegWrite)     ,
-	.i_WD3	 (Result)		  , //from Result Mux
+	.i_WD3	 (Result)		  , 
 	.o_RD1	 (RD1)		      ,
 	.o_RD2	 (RD2)		  
 	);
