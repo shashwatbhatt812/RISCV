@@ -7,7 +7,7 @@ always @(negedge CLK_tb)
 		rd_reg = Instr_tb[11:7] ;
 
 		case (Instr_tb[6:0])
-		//-- R-instructions
+		//R-instructions
 		7'b0110011: //add,sub,and,or
 			begin
 				case (Instr_tb[14:12])
@@ -37,7 +37,7 @@ always @(negedge CLK_tb)
 				endcase
 			end
 
-		//-- I-instructions
+		// I-instructions
 		7'b0010011: //addi,andi,ori
 			begin
 				case (Instr_tb[14:12])
@@ -79,7 +79,7 @@ always @(negedge CLK_tb)
 				endcase
 			end
 
-		//-- B-instructions
+		// B-instructions
 		7'b1100011: //beq,bne
 			begin
 				case (Instr_tb[14:12])
@@ -96,14 +96,14 @@ always @(negedge CLK_tb)
 				endcase
 			end
 
-		//-- J-instructions
+		//J-instructions
 		7'b1101111: //jal
 			begin
 				$display("PC=%h %s Instruction | expected x%0d=%0h, actual is %0h" , 
 						  PC_tb , "JAL " , rd_reg , rd_value , RISCV_DUT.datapath.Result) ;
 			end
 
-		//-- S-instructions
+		//S-instructions
 		7'b0100011: //sw
 			begin
 				rd_reg = Instr_tb[24:20] ;
