@@ -1,4 +1,4 @@
-module main_decoder (
+module MainDecoder (
 	input    wire	[6:0]	i_op		,
 	output   reg			o_Branch	,
 	output   reg			o_Jump	 	,
