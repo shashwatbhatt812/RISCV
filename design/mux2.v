@@ -1,4 +1,4 @@
-module mux2 (
+module Mux2 (
     input    wire  [31:0]  i_DataInA  ,
     input    wire  [31:0]  i_DataInB  ,
     input    wire          i_Select   ,
