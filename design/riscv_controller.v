@@ -1,4 +1,4 @@
-module riscv_controller (
+module RiscvController (
 	input    wire	[6:0]	i_op		 ,
 	input    wire	[2:0]	i_funct3	 ,
 	input    wire			i_funct7	 ,
@@ -18,7 +18,7 @@ wire  		 Jump    ;
 wire  		 ImmJump ;
 wire  [1:0]  ALUOp   ;
 	
-main_decoder cu1_main_decoder (
+MainDecoder cu1_MainDecoder (
 	.i_op		 (i_op)		   ,
 	.o_Branch	 (Branch)	   ,
 	.o_Jump		 (Jump)		   ,
@@ -31,7 +31,7 @@ main_decoder cu1_main_decoder (
 	.o_ALUOp     (ALUOp)
 	);
 
-alu_decoder cu2_alu_decoder (
+AluDecoder cu2_AluDecoder (
 	.i_ALUOp      (ALUOp)	     ,
 	.i_op		  (i_op[5])		 ,
 	.i_funct3	  (i_funct3)	 ,
