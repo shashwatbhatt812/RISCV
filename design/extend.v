@@ -1,4 +1,4 @@
-module extend (
+module Extend (
 	input    wire	[31:7]	i_Imm    ,
 	input    wire	[1:0]	i_ImmSrc ,
 	output   reg	[31:0]	o_ImmExt  
