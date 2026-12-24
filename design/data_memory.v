@@ -1,7 +1,7 @@
 `timescale 1ns / 1ps
 
 
-module data_memory (
+module DataMemory (
 	input    wire			i_CLK   ,
 	input    wire			i_Reset ,
 	input    wire	[7:0]	i_A     ,
