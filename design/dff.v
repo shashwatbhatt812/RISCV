@@ -1,4 +1,4 @@
-module dff (
+module Dff (
 	input    wire  [31:0]	i_D     ,
 	input    wire 		    i_CLK	,
 	input    wire 		    i_Reset ,
