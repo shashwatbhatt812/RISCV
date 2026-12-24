@@ -1,4 +1,4 @@
-module mux3 (
+module Mux3 (
     input    wire  [31:0]  i_DataInA  ,
     input    wire  [31:0]  i_DataInB  ,
     input    wire  [31:0]  i_DataInC  ,
