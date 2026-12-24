@@ -5,7 +5,7 @@ module instr_memory (
 	output   wire	[31:0]	o_RD  
 	);
 
-reg [31:0] mem [255:0] ; //1KB word-addressable ROM
+	reg [31:0] mem [255:0] ; //8480Kb ROM
 
 initial 
 	begin
