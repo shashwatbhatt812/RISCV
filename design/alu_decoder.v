@@ -1,4 +1,4 @@
-module alu_decoder (
+module AluDecoder (
 	input    wire	[1:0]	i_ALUOp	     ,
 	input    wire			i_op	     ,
 	input    wire	[2:0]	i_funct3     ,
