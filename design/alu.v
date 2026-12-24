@@ -1,4 +1,4 @@
-module alu (
+module Alu (
 	input    wire	signed  [31:0]	i_SrcA    	 ,
 	input    wire	signed  [31:0]	i_SrcB		 ,
 	input    wire	        [2:0]	i_ALUControl ,
