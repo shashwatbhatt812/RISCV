@@ -1,4 +1,4 @@
-module riscv_top (
+module RiscvTop (
 	input    wire			i_CLK    	 ,
 	input    wire			i_Reset 	 ,
 	input    wire	[31:0]	i_Instr		 ,
@@ -17,7 +17,7 @@ wire  		 ALUSrc     ;
 wire  [1:0]  ImmSrc     ;
 wire  		 RegWrite   ;
 
-riscv_controller controller (
+RiscvController Controller (
 	.i_op		  (i_Instr[6:0])   ,
 	.i_funct3	  (i_Instr[14:12]) ,
 	.i_funct7	  (i_Instr[30])    ,
@@ -31,7 +31,7 @@ riscv_controller controller (
 	.o_RegWrite   (RegWrite)
 	);
 
-riscv_datapath datapath (
+RiscvDatapath Datapath (
 	.i_CLK    	  (i_CLK)       ,
 	.i_Reset 	  (i_Reset)     ,
 	.i_Instr      (i_Instr)     ,
