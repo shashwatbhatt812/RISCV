@@ -1,6 +1,5 @@
 `timescale 1ns / 1ps
 
-/*--------------- Reset Pattern ---------------*/
 task reset_pattern ();
     begin
         Reset_tb = 1'b0 ; 
