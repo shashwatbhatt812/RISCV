@@ -1,4 +1,4 @@
-module riscv_datapath (
+module RiscvDatapath (
 	input    wire			i_CLK    	 ,
 	input    wire			i_Reset 	 ,
 	input    wire	[31:0]	i_Instr		 ,
@@ -27,7 +27,7 @@ wire  [31:0] PCNext    ;
 wire  [31:0] PC        ;
 
 	
-regfile du1_regfile (
+RegFile du1_RegFile (
 	.i_CLK	 (i_CLK)	      ,
 	.i_Reset (i_Reset)        , 
 	.i_A1	 (i_Instr[19:15]) ,
@@ -39,20 +39,20 @@ regfile du1_regfile (
 	.o_RD2	 (RD2)		  
 	);
 
-extend du2_extend (
+Extend du2_Extend (
 	.i_Imm    (i_Instr[31:7]) ,
 	.i_ImmSrc (i_ImmSrc)      ,
 	.o_ImmExt (ImmExt)
 	);
 
-mux2 du3_mux (
+Mux2 du3_Mux (
 	.i_DataInA (RD2)      ,
 	.i_DataInB (ImmExt)   ,
 	.i_Select  (i_ALUSrc) ,
 	.o_DataOut (SrcB)
 	);
 
-alu du4_alu (
+Alu du4_Alu (
 	.i_SrcA       (RD1)          ,
 	.i_SrcB       (SrcB)         ,
 	.i_ALUControl (i_ALUControl) ,
@@ -60,7 +60,7 @@ alu du4_alu (
 	.o_ALUResult  (ALUResult)
 	);
 
-mux3 du5_mux (
+Mux3 du5_Mux (
 	.i_DataInA (ALUResult)   ,
 	.i_DataInB (i_ReadData)  ,
 	.i_DataInC (PCPlus4)     ,
@@ -68,19 +68,19 @@ mux3 du5_mux (
 	.o_DataOut (Result)
 	);
 
-adder du6_adder (
+Adder du6_Adder (
 	.i_SrcA        (PC)        ,
 	.i_SrcB        (32'd4)     ,
 	.o_AdderResult (PCPlus4)
 	);
 
-adder du7_adder (
+Adder du7_Adder (
 	.i_SrcA        (PC)        ,
 	.i_SrcB        (ImmExt)    ,
 	.o_AdderResult (PCTarget)
 	);
 
-mux3 du8_mux (
+Mux3 du8_Mux (
 	.i_DataInA (PCPlus4)   ,
 	.i_DataInB (PCTarget)  ,
 	.i_DataInC (ALUResult) ,
@@ -88,7 +88,7 @@ mux3 du8_mux (
 	.o_DataOut (PCNext)
 	);
 
-dff du9_dff (
+Dff du9_Dff (
 	.i_D     (PCNext)  ,
 	.i_CLK   (i_CLK)   ,
 	.i_Reset (i_Reset) ,
