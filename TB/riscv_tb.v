@@ -1,6 +1,6 @@
 `timescale 1ns / 1ps
 
-module riscv_tb ();
+module Riscv_tb ();
 
 reg	 		 CLK_tb       ;
 reg	 		 Reset_tb 	  ;
@@ -13,7 +13,7 @@ wire [31:0]	 WriteData_tb ;
 
 parameter CLK_PERIOD = 1 ; 
 
-riscv_top RISCV_DUT (
+RiscvTop RISCV_DUT (
 	.i_CLK		 (CLK_tb)       ,
 	.i_Reset	 (Reset_tb)     ,
 	.i_Instr	 (Instr_tb)     ,
