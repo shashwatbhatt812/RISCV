@@ -1,4 +1,4 @@
-module regfile (
+module RegFile (
 	input    wire			i_CLK   ,
 	input    wire			i_Reset ,
 	input    wire	[4:0]	i_A1	,
