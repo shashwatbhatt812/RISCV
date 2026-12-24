@@ -11,7 +11,7 @@ wire [31:0]	 ALUResult_tb ;
 wire         MemWrite_tb  ;
 wire [31:0]	 WriteData_tb ;
 
-parameter CLK_PERIOD = 1 ; // 1 GHz Clk
+parameter CLK_PERIOD = 1 ; 
 
 riscv_top RISCV_DUT (
 	.i_CLK		 (CLK_tb)       ,
@@ -39,7 +39,7 @@ data_memory d_mem (
 	);
 
 
-//-----Clock Generation
+//CLK_Gen
 initial 
 	begin
         CLK_tb  = 1'b1 ;     
@@ -66,7 +66,7 @@ always @(negedge CLK_tb)
 		rd_reg = Instr_tb[11:7] ;
 
 		case (Instr_tb[6:0])
-		//-- R-instructions
+		//R-instructions
 		7'b0110011: //add,sub,and,or
 			begin
 				case (Instr_tb[14:12])
@@ -96,7 +96,7 @@ always @(negedge CLK_tb)
 				endcase
 			end
 
-		//-- I-instructions
+		//I-instructions
 		7'b0010011: //addi,andi,ori
 			begin
 				case (Instr_tb[14:12])
@@ -138,7 +138,7 @@ always @(negedge CLK_tb)
 				endcase
 			end
 
-		//-- B-instructions
+		//B-instructions
 		7'b1100011: //beq,bne
 			begin
 				case (Instr_tb[14:12])
@@ -155,14 +155,14 @@ always @(negedge CLK_tb)
 				endcase
 			end
 
-		//-- J-instructions
+		//J-instructions
 		7'b1101111: //jal
 			begin
 				$display("PC=%h %s Instruction | expected x%0d=%0h, actual is %0h" , 
 						  PC_tb , "JAL " , rd_reg , rd_value , RISCV_DUT.datapath.Result) ;
 			end
 
-		//-- S-instructions
+		//S-instructions
 		7'b0100011: //sw
 			begin
 				rd_reg = Instr_tb[24:20] ;
@@ -221,7 +221,7 @@ always @(*)
 			begin
 				rd_value = 32'd0 ;
 			end
-		32'h24: //  add x7, x4, x5  <-around
+		32'h24: //  add x7, x4, x5 
 			begin
 				rd_value = 32'd7 ;
 			end
@@ -249,7 +249,7 @@ always @(*)
 			begin
 				rd_value = 32'd1 ;
 			end
-		32'h40: //  add x2, x2, x9  <-end
+		32'h40: //  add x2, x2, x9 
 			begin
 				rd_value = 32'd4 ;
 			end
@@ -257,7 +257,7 @@ always @(*)
 			begin
 				rd_value = 32'd4 ;
 			end
-		32'h48: //  beq x2, x2, done  <-done
+		32'h48: //  beq x2, x2, done 
 			begin
 				rd_value = rd_reg ;
 			end
